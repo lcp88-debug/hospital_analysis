@@ -1,0 +1,23 @@
+# Data: download the raw files (see README); lasso.R regenerates the rest
+data/*
+!data/.gitkeep
+
+# R
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+.Rproj.user/
+*_cache/
+Rplots.pdf
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
