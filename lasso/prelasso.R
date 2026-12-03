@@ -1,7 +1,7 @@
 # prelasso.R
 # Model-ready preparation on top of "Data cleaning.R" (which is left untouched).
 # None of these steps use the outcome, so running them before the train/test
-# split does not leak information.
+# split does not leak infclaudeormation.
 #
 # Produces: `model_data` -- one row per patient, factors for categoricals,
 # numeric `readmitted_30d` (0/1) as the target.
