@@ -1,4 +1,4 @@
-# prelasso.R
+# pre_lasso.R
 # Model-ready preparation on top of "Data cleaning.R" (which is left untouched).
 # None of these steps use the outcome, so running them before the train/test
 # split does not leak information.
@@ -6,7 +6,7 @@
 # Produces: `model_data` -- one row per patient, factors for categoricals,
 # numeric `readmitted_30d` (0/1) as the target.
 
-source("Data cleaning.R")
+source("data_cleaning.R")
 
 MIN_COUNT <- 500  # threshold for rare specialty levels and near-constant drug columns
 
@@ -61,7 +61,7 @@ model_data <- droplevels(model_data)
 stopifnot(!anyNA(model_data))
 
 message(
-  "prelasso.R: ", nrow(model_data), " rows, ", ncol(model_data) - 1, " predictors. ",
+  "pre_lasso.R: ", nrow(model_data), " rows, ", ncol(model_data) - 1, " predictors. ",
   "Dropped near-constant drug columns: ",
   if (length(near_constant_drugs)) paste(near_constant_drugs, collapse = ", ") else "none"
 )
