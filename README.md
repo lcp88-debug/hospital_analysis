@@ -9,6 +9,10 @@ logistic lasso to select features for later models (logistic regression, LDA).
 
 ![Cross-validated AUC along the lasso path](lasso_cv_plot.png)
 
+![LDA AUC](lda_auc_plot.png)
+
+![GLM AUC](glm_auc_plot.png)
+
 | Model | CV AUC | Columns kept (of 33) | Model terms |
 |---|---|---|---|
 | Selected (`lambda.1se`) | 0.639 | 8 | 13 |
