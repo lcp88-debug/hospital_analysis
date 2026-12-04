@@ -1,4 +1,6 @@
 
+source("lasso.R")
+
 # test data and training data
 train <- readRDS("data/train.rds")
 test  <- readRDS("data/test.rds")
@@ -48,6 +50,8 @@ table(Predicted = lda.class, Actual = test$readmitted_30d)
 (19024+42)/20993 # percentage of correct predictions for Training samples
 mean(lda.class==test$readmitted_30d) # 0.9082075 = (19024+42)/20993
 
+# Because the two histograms overlap heavily, we can see that the response
+# classes are poorly separated.
 plot(lda.fit)
 
 # It seems as though the LDA and logistic regression are not very effective,
