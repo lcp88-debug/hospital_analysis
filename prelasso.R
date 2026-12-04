@@ -8,7 +8,7 @@
 
 source("Data cleaning.R")
 
-MIN_COUNT <- 100  # threshold for rare specialty levels and near-constant drug columns
+MIN_COUNT <- 500  # threshold for rare specialty levels and near-constant drug columns
 
 # --- 1. Group ICD-9 diagnosis codes (Strack et al., 2014) ---------------------
 icd9_group <- function(code) {
@@ -53,13 +53,15 @@ model_data <- clean_diabetes |>
     # Remaining missing categoricals become an explicit level
     across(where(\(x) is.character(x) || is.factor(x)),
            \(x) fct_na_value_to_level(as.factor(x), level = "Missing")),
+    across(where(is.factor), \(x) fct_lump_min(x, min = MIN_COUNT, other_level = "Other")),
     readmitted_30d = as.integer(readmitted_30d)
   )
 
+model_data <- droplevels(model_data)
 stopifnot(!anyNA(model_data))
 
 message(
-  "preprocess.R: ", nrow(model_data), " rows, ", ncol(model_data) - 1, " predictors. ",
+  "prelasso.R: ", nrow(model_data), " rows, ", ncol(model_data) - 1, " predictors. ",
   "Dropped near-constant drug columns: ",
   if (length(near_constant_drugs)) paste(near_constant_drugs, collapse = ", ") else "none"
 )
