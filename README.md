@@ -5,18 +5,21 @@ patient is readmitted to hospital within 30 days? This project cleans the
 *Diabetes 130-US Hospitals (1999-2008)* dataset and uses a cross-validated
 logistic lasso to select features for later models (logistic regression, LDA).
 
-## Result so far
+## Results so far
 
 ![Cross-validated AUC along the lasso path](lasso_cv_plot.png)
-
-![LDA AUC](lda_auc_plot.png)
-
-![GLM AUC](glm_auc_plot.png)
 
 | Model | CV AUC | Columns kept (of 33) | Model terms |
 |---|---|---|---|
 | Selected (`lambda.1se`) | 0.639 | 8 | 13 |
 | Highest AUC (`lambda.min`) | 0.645 | 27 | 87 |
+
+![GLM and LDA AUC](glm_auc_plot.png)
+
+| Model | CV AUC | Columns kept (of 33) | Model terms |
+|---|---|---|---|
+| LDA | 0.6384 |
+| GLM| 0.6376 |
 
 The selected columns are `feature`, `age`, `time_in_hospital`, `num_lab_procedures`,
 `number_inpatient`, `diag_2`, `number_diagnoses`, `diabetes_med`, and 

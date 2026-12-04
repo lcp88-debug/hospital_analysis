@@ -32,8 +32,8 @@ table(Predicted = glm.pred, Actual = test$readmitted_30d)
 # Predicted     0     1
 #         0 19095  1878
 #         1    14     6
-(19095+6)/20993 # percentage of correct predictions for Training samples
-mean(glm.pred==test$readmitted_30d) # 0.9082075 = (19095+6)/20993
+(19095+6)/20993 # percentage of correct predictions for test samples
+mean(glm.pred==test$readmitted_30d) # 0.9098747 = (19095+6)/20993
 
 # Linear Discriminant Analysis
 
@@ -47,7 +47,7 @@ table(Predicted = lda.class, Actual = test$readmitted_30d)
 # Predicted     0     1
 #         0 19024  1842
 #         1    85    42
-(19024+42)/20993 # percentage of correct predictions for Training samples
+(19024+42)/20993 # percentage of correct predictions for test samples
 mean(lda.class==test$readmitted_30d) # 0.9082075 = (19024+42)/20993
 
 # Because the two histograms overlap heavily, we can see that the response
@@ -56,7 +56,7 @@ plot(lda.fit)
 
 # It seems as though the LDA and logistic regression are not very effective,
 # because as a baseline, only about 9% of patients are readmitted, so our
-# models are just as effective as a model that always classifies as not readmitted.
+# models fail to beat a model that always classifies as not readmitted.
 mean(test$readmitted_30d == "0") 
 
 # Analysis using AUC
