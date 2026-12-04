@@ -3,8 +3,6 @@ library(janitor)
 library(pROC)
 library(mgcv)
 
-setwd("/Users/Sabrinagerson/R project")
-
 # 1. Read the main dataset, converting "?" and "Unknown/Invalid" directly into true NAs
 data_set <- read_csv(
   "data/diabetic_data.csv",
