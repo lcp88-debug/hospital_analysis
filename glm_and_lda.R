@@ -15,7 +15,6 @@ summary(train)
 
 # Logistic Regression
 
-#fit logistic regression on the training data
 glm.fit=glm(readmitted_30d~.,data = train[, c(selected_features, "readmitted_30d")],family=binomial)
 summary(glm.fit)
 coef(glm.fit)
@@ -69,11 +68,18 @@ roc_glm <- roc(test$readmitted_30d, glm.probs, levels = c("0", "1"))
 # Plot of AUC: false positive rate (1-specificity) on the x-axis, and true positive
 # rate (sensitivity) on the y-axis. Both AUCs are very similar, meaning the
 # models perform practically the same on this data.
-plot(roc_lda, print.auc = TRUE, legacy.axes = TRUE)
-plot(roc_glm, add = TRUE, col = "red")
+plot(roc_lda, legacy.axes = TRUE, col = "black", lwd = 2,
+     main = "ROC Curves for Predicting 30-Day Readmission\n(Test Set)",
+     xlab = "False positive rate (1 - specificity)",
+     ylab = "True positive rate (sensitivity)",)
+plot(roc_glm, add = TRUE, col = "red", lwd = 2)
+
+legend("bottomright", bty = "n", lwd = 2, col = c("black", "red"),
+       legend = c(sprintf("LDA (AUC = %.4f)", auc(roc_lda)),
+                  sprintf("Logistic regression (AUC = %.4f)", auc(roc_glm))))
+
 auc(roc_lda) # Area under the curve: 0.6384
 auc(roc_glm) # Area under the curve: 0.6376
-
 
 # Confidence intervals
 ci.auc(roc_glm)

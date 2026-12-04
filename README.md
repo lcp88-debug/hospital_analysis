@@ -14,7 +14,7 @@ logistic lasso to select features for later models (logistic regression, LDA).
 | Selected (`lambda.1se`) | 0.639 | 8 | 13 |
 | Highest AUC (`lambda.min`) | 0.645 | 27 | 87 |
 
-![GLM and LDA AUC](glm_auc_plot.png)
+![GLM and LDA AUC](lda_glm_auc.png)
 
 | Model | CV AUC | Columns kept (of 33) | Model terms |
 |---|---|---|---|
